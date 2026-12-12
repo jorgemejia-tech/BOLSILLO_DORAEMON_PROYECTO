@@ -81,7 +81,105 @@ function mostrarDatosTabla() {
 
 }
 
+function seleccionar(posicion) {
+    let producto = productos[posicion];
+    productoSeleccionado = posicion;
+
+    document.getElementById("codigo").value = producto.codigo;
+    document.getElementById("nombre").value = producto.nombre;
+    document.getElementById("categoria").value = producto.categoria;
+    document.getElementById("precio").value = producto.precio;
+    document.getElementById("stock").value = producto.stock;
+    document.getElementById("stockMinimo").value = producto.stockMinimo;
+    document.getElementById("botonGuardar").textContent = "Guardar cambios";
+    document.getElementById("botonCancelar").classList.remove("d-none");
+    document.getElementById("codigo").focus();
+}
+
+function registrarProducto() {
+    let codigo = document.getElementById("codigo").value.trim();
+    let nombre = document.getElementById("nombre").value.trim();
+    let categoria = document.getElementById("categoria").value;
+    let precio = Number(document.getElementById("precio").value);
+    let stock = Number(document.getElementById("stock").value);
+    let stockMinimo = Number(document.getElementById("stockMinimo").value);
+
+    if (codigo === "" || nombre === "") {
+        alert("Escribe un código y un nombre para el producto.");
+        return;
+    }
+
+    for (let i = 0; i < productos.length; i++) {
+        if (i !== productoSeleccionado && productos[i].codigo.toLowerCase() === codigo.toLowerCase()) {
+            alert("Ya existe un producto con ese código.");
+            return;
+        }
+    }
+
+    let producto = {
+        codigo: codigo,
+        nombre: nombre,
+        categoria: categoria,
+        precio: precio,
+        stock: stock,
+        stockMinimo: stockMinimo
+    };
+
+    if (productoSeleccionado === -1) {
+        productos.push(producto);
+        if (!guardarProductos()) {
+            productos.pop();
+            return;
+        }
+    } else {
+        let productoAnterior = productos[productoSeleccionado];
+        productos[productoSeleccionado] = producto;
+        if (!guardarProductos()) {
+            productos[productoSeleccionado] = productoAnterior;
+            return;
+        }
+    }
+
+    limpiar();
+    mostrarDatosTabla();
+    mostrarMensaje("Producto guardado correctamente.");
+}
+
+function eliminar(posicion) {
+    let producto = productos[posicion];
+    if (!confirm("¿Seguro que deseas eliminar " + producto.nombre + "?")) {
+        return;
+    }
+
+    productos.splice(posicion, 1);
+    if (!guardarProductos()) {
+        productos.splice(posicion, 0, producto);
+        return;
+    }
+
+    if (productoSeleccionado === posicion) {
+        limpiar();
+    } else if (productoSeleccionado > posicion) {
+        productoSeleccionado--;
+    }
+    mostrarDatosTabla();
+    mostrarMensaje("Producto eliminado correctamente.");
+}
+
+function limpiar() {
+    productoSeleccionado = -1;
+    document.getElementById("formProducto").reset();
+    document.getElementById("botonGuardar").textContent = "Guardar producto";
+    document.getElementById("botonCancelar").classList.add("d-none");
+}
+
 function escaparHtml(texto) {
     // La tabla debe mostrar los datos del formulario como texto.
     return texto.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function mostrarMensaje(texto) {
+    let mensaje = document.getElementById("contenedorMensajes");
+    mensaje.textContent = texto;
+    mensaje.classList.remove("d-none");
 }
