@@ -42,7 +42,183 @@
       ></div>
 
       <!-- Grilla principal: formulario de registro + tabla de inventario -->
-      <div class="row g-4 align-items-start"></div>
+      <div class="row g-4 align-items-start">
+        <!-- Sección de formulario de producto -->
+        <section aria-label="Formulario de producto" class="col-12 col-lg-4">
+          <div class="card">
+            <h2 class="card-header titulo-seccion">
+              Registrar / editar producto
+            </h2>
+            <div class="card-body">
+              <form
+                id="formProducto"
+                onsubmit="
+                  registrarProducto();
+                  return false;
+                "
+              >
+                <div class="mb-3">
+                  <label for="codigo" class="form-label">Código</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="codigo"
+                    placeholder="Ej. DOR-001"
+                    required
+                  />
+                </div>
+                <div class="mb-3">
+                  <label for="nombre" class="form-label">Nombre</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="nombre"
+                    placeholder="Ej. Puerta Mágica"
+                    required
+                  />
+                </div>
+                <div class="mb-3">
+                  <label for="categoria" class="form-label">Categoría</label>
+                  <select class="form-select" id="categoria" required>
+                    <option value="">Selecciona una categoría</option>
+                    <option value="Gadgets">Gadgets</option>
+                    <option value="Herramientas">Herramientas</option>
+                    <option value="Oficina">Oficina</option>
+                    <option value="Alimentos">Alimentos</option>
+                    <option value="Otros">Otros</option>
+                  </select>
+                </div>
+                <div class="row g-3 mb-3">
+                  <div class="col-12">
+                    <label for="precio" class="form-label">Precio ($)</label>
+                    <input
+                      type="number"
+                      class="form-control"
+                      id="precio"
+                      min="0"
+                      step="0.01"
+                      placeholder="0.00"
+                      required
+                    />
+                  </div>
+                  <div class="col-6">
+                    <label for="stock" class="form-label">Stock</label>
+                    <input
+                      type="number"
+                      class="form-control"
+                      id="stock"
+                      min="0"
+                      step="1"
+                      placeholder="0"
+                      required
+                    />
+                  </div>
+                  <div class="col-6">
+                    <label for="stockMinimo" class="form-label"
+                      >Stock mínimo</label
+                    >
+                    <input
+                      type="number"
+                      class="form-control"
+                      id="stockMinimo"
+                      min="0"
+                      step="1"
+                      placeholder="0"
+                      required
+                    />
+                  </div>
+                </div>
+                <button
+                  type="submit"
+                  id="botonGuardar"
+                  class="btn btn-primary w-100 fw-semibold"
+                >
+                  Guardar producto
+                </button>
+                <button
+                  type="button"
+                  id="botonCancelar"
+                  class="btn btn-outline-secondary w-100 mt-2 d-none"
+                  onclick="limpiar()"
+                >
+                  Cancelar edición
+                </button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- Sección de filtros y tabla de inventario -->
+        <section aria-label="Listado de inventario" class="col-12 col-lg-8">
+          <div class="card">
+            <h2 class="card-header titulo-seccion">Inventario</h2>
+            <div class="card-body">
+              <div class="row g-3">
+                <div class="col-12 col-md-7">
+                  <label for="buscador" class="form-label"
+                    >Buscar producto</label
+                  >
+                  <input
+                    type="search"
+                    class="form-control"
+                    id="buscador"
+                    oninput="mostrarDatosTabla()"
+                    placeholder="Buscar por nombre o código..."
+                  />
+                </div>
+                <div class="col-12 col-md-5">
+                  <label for="filtroCategoria" class="form-label"
+                    >Categoría</label
+                  >
+                  <select
+                    class="form-select"
+                    id="filtroCategoria"
+                    onchange="mostrarDatosTabla()"
+                  >
+                    <option value="">Todas las categorías</option>
+                    <option value="Gadgets">Gadgets</option>
+                    <option value="Herramientas">Herramientas</option>
+                    <option value="Oficina">Oficina</option>
+                    <option value="Alimentos">Alimentos</option>
+                    <option value="Otros">Otros</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div class="px-3 pb-3">
+              <div class="table-responsive">
+                <table
+                  class="table table-hover table-bordered align-middle mb-0"
+                  id="tablaProductos"
+                >
+                  <thead>
+                    <tr>
+                      <th>Código</th>
+                      <th>Nombre</th>
+                      <th>Categoría</th>
+                      <th class="text-end">Precio ($)</th>
+                      <th class="text-center">Stock</th>
+                      <th class="text-center">Mínimo</th>
+                      <th class="text-center">Estado</th>
+                      <th class="text-center">Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody id="cuerpoTabla">
+                    <tr>
+                      <td colspan="8" class="text-center text-muted py-4">
+                        No hay productos registrados en el inventario.
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
     </main>
+
+    <!-- Lógica principal de la aplicación -->
+    <script src="script.js"></script>
   </body>
 </html>
